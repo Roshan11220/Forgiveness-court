@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forgiveness Court</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ffe6e6,#fff0f5);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    text-align:center;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    max-width:500px;
+    width:90%;
+}
+
+h1{
+    color:#ff4d6d;
+}
+
+p{
+    line-height:1.7;
+}
+
+.btn{
+    border:none;
+    padding:12px 24px;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    margin:10px;
+}
+
+.yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+.no{
+    background:#ddd;
+}
+
+#result{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+    color:#ff4d6d;
+}
+
+.hearts{
+    position:fixed;
+    font-size:25px;
+    animation:float 4s linear forwards;
+}
+
+@keyframes float{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-500px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>⚖️ Forgiveness Court ⚖️</h1>
+
+<p>
+ညီမလေးရေ 🥺❤️<br><br>
+
+မနေ့က အကို ပြောလိုက်တဲ့ စကားကြောင့်
+စိတ်မကောင်းဖြစ်သွားတယ်ဆိုရင်
+တကယ်တောင်းပန်ပါတယ် 😔<br><br>
+
+မသိလိုက်ဘဲ အမှားလုပ်မိသွားတာပါ
+အခုတော့ အပြည့်အဝ နောင်တရနေပါပြီ 🥺
+</p>
+
+<h3>ညီမလေး ခွင့်လွှတ်ပေးမလား?</h3>
+
+<button class="btn yes" onclick="forgive()">
+❤️ ခွင့်လွှတ်မယ်
+</button>
+
+<button class="btn no" id="noBtn" onmouseover="runAway()">
+🙈 မလွှတ်သေးဘူး
+</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+
+function forgive(){
+document.getElementById("result").innerHTML =
+"🎉 ညီမလေးက ခွင့်လွှတ်ပေးလိုက်ပါပြီ ❤️<br>အကို အရမ်းပျော်သွားပါပြီ 🥰";
+
+for(let i=0;i<25;i++){
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.className="hearts";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top="80vh";
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},4000);
+}
+}
+
+function runAway(){
+let btn=document.getElementById("noBtn");
+btn.style.position="absolute";
+btn.style.left=Math.random()*80+"vw";
+btn.style.top=Math.random()*80+"vh";
+}
+
+</script>
+
+</body>
+</html>
